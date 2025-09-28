@@ -1,0 +1,25 @@
+{
+  "name": "buromate",
+  "version": "1.0.0",
+  "description": "Full-stack app with Expo React Native frontend and Express backend",
+  "private": true,
+  "workspaces": [
+    "app",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:server\" \"npm run dev:app\"",
+    "dev:app": "cd app && npm start",
+    "dev:server": "cd server && npm run dev",
+    "install:all": "npm install && cd app && npm install && cd ../server && npm install",
+    "build": "npm run build:server",
+    "build:server": "cd server && npm run build",
+    "start": "cd server && npm start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
